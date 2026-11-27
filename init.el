@@ -1,4 +1,4 @@
-; Remove shitty bars and splash screen
+;; Remove shitty bars and splash screen
 (setq inhibit-startup-message t)
 (scroll-bar-mode -1)
 (tool-bar-mode -1)
@@ -12,8 +12,8 @@
 ;; Spline Sans Mono if the font is found, Consolas otherwise
 ;; falls back to default font ofc if not found.
 (if (find-font (font-spec :family "Spline Sans Mono"))
-    (add-to-list 'default-frame-alist `(font . "SplineSansMono-18"))
-  (add-to-list 'default-frame-alist `(font . "Consolas-18")))
+    (add-to-list 'default-frame-alist `(font . "SplineSansMono-15"))
+  (add-to-list 'default-frame-alist `(font . "Consolas-15")))
   
 
 ; Line numbers
