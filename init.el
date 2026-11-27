@@ -124,6 +124,12 @@
   (set-mark-command nil)
   (move-end-of-line 1))
 
+;; Function that auto-picks the current buffer with diff-buffer-with-file
+(defun diff-current-buffer-with-file ()
+  (interactive)
+  (diff-buffer-with-file (current-buffer))
+)
+
 ;; Keybinds
 (keymap-global-set "C-x e" 'replace-string)
 (keymap-global-set "C-x C-b" 'ibuffer)
@@ -131,6 +137,7 @@
 (keymap-global-set "C-," 'select-line)
 (keymap-global-set "M-g l" 'consult-line)
 (keymap-global-set "C-x /" 'comment-or-uncomment-region)
+(keymap-global-set "C-x d" 'diff-current-buffer-with-file) ;; Overwrites dired invoke, but I use C-x C-f to get to dired so it doesnt matter.
 
 ;; Dont clutter those stupid backup files everywhere
 (setq auto-save-file-name-transforms
