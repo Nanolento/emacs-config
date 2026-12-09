@@ -12,8 +12,8 @@
 ;; Spline Sans Mono if the font is found, Consolas otherwise
 ;; falls back to default font ofc if not found.
 (if (find-font (font-spec :family "Spline Sans Mono"))
-    (add-to-list 'default-frame-alist `(font . "SplineSansMono-15"))
-  (add-to-list 'default-frame-alist `(font . "Consolas-15")))
+    (add-to-list 'default-frame-alist `(font . "SplineSansMono-13"))
+  (add-to-list 'default-frame-alist `(font . "Consolas-13")))
   
 
 ; Line numbers
@@ -53,7 +53,8 @@
 (use-package atom-one-dark-theme
   :ensure t
   :config
-  (load-theme 'atom-one-dark t))
+  ;;(load-theme 'atom-one-dark t))
+  )
 
 ;; fuzzy finding
 (use-package orderless
@@ -114,7 +115,10 @@
   (define-key lsp-ui-mode-map [remap xref-find-definitions] #'lsp-ui-peek-find-definitions)
   (define-key lsp-ui-mode-map [remap xref-find-references] #'lsp-ui-peek-find-references)
   )
-(use-package yasnippet)
+(use-package yasnippet
+  :ensure t
+  :hook (prog-mode . yas-minor-mode)
+  )
 (use-package company)
 
 ;; Function to select whole line
