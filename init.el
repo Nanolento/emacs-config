@@ -24,7 +24,13 @@
 (setq-default indent-tabs-mode nil)
 (setq-default tab-width 4)
 (setq c-default-style "k&r")
-(setq c-basic-offset 4) 
+(setq c-basic-offset 4)
+
+;; Overwrite selection on typing
+(delete-selection-mode 1)
+
+;; Backspace/Delete on a selection deletes it without also cutting it to the clipboard.
+(setq delete-active-region t)
 
 ; Set up MELPA packages
 (require 'package)
