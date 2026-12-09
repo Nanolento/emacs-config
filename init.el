@@ -47,6 +47,11 @@
 
 (load-file custom-file)
 
+;; If file exists, load trust database.
+(if (file-exists-p "~/.config/emacs/trust.el")
+    (load-file "~/.config/emacs/trust.el")
+  )
+
 ;; Uncomment this to make the background transparent
 ;; (set-frame-parameter nil 'alpha-background 95)
 
@@ -148,6 +153,7 @@
 (keymap-global-set "M-g l" 'consult-line)
 (keymap-global-set "C-x /" 'comment-or-uncomment-region)
 (keymap-global-set "C-x d" 'diff-current-buffer-with-file) ;; Overwrites dired invoke, but I use C-x C-f to get to dired so it doesnt matter.
+(keymap-global-set "C-c p" 'consult-flymake)
 
 ;; Dont clutter those stupid backup files everywhere
 (setq auto-save-file-name-transforms
