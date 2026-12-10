@@ -44,3 +44,11 @@ your projects).
       (append trusted-content
               '("~/dev/")))
 ```
+
+### Vertico errors on installation
+
+For some reason, I often get vertico errors when using `find-file`,
+after starting from this clean configuration. To fix this, use
+`package-reinstall` to reinstall `vertico` and then reinstall
+`marginalia`. Then restart Emacs.  Hopefully this sorts it out,
+otherwise repeat until it works ;)
